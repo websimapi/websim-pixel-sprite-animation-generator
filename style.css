@@ -1,0 +1,234 @@
+:root {
+    --primary-color: #0d0d0d;
+    --secondary-color: #1a1a1a;
+    --accent-color: #00ff9d;
+    --text-color: #e0e0e0;
+    --border-color: #333;
+    --font-family: 'VT323', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    font-size: 20px;
+}
+
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#loader p {
+    margin-top: 20px;
+    font-size: 1.5em;
+    color: var(--accent-color);
+}
+
+.spinner {
+    border: 8px solid var(--border-color);
+    border-top: 8px solid var(--accent-color);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+header {
+    text-align: center;
+    padding: 2rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+header h1 {
+    color: var(--accent-color);
+    font-size: 3em;
+    letter-spacing: 2px;
+}
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+#controls, #results > div {
+    background-color: var(--secondary-color);
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+h2 {
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label, legend {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+textarea, select {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--primary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: 1em;
+}
+
+textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+fieldset {
+    border: 1px solid var(--border-color);
+    padding: 1rem;
+    border-radius: 4px;
+}
+
+.checkbox-group {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 1.5rem;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 0.5rem;
+    accent-color: var(--accent-color);
+    width: 18px;
+    height: 18px;
+}
+
+button#generate-btn {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    border: none;
+    border-radius: 4px;
+    font-family: var(--font-family);
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button#generate-btn:hover {
+    background-color: #00e68a;
+}
+
+#results {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.output-container {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+canvas {
+    background-color: #2c2c2c;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+#t-pose-canvas {
+    background-image:
+        linear-gradient(45deg, #333 25%, transparent 25%),
+        linear-gradient(-45deg, #333 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #333 75%),
+        linear-gradient(-45deg, transparent 75%, #333 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+#commentary-box {
+    flex: 1;
+    min-width: 300px;
+}
+
+#commentary-box p {
+    font-size: 1.1em;
+    background-color: var(--primary-color);
+    padding: 1rem;
+    border-radius: 4px;
+    border-left: 3px solid var(--accent-color);
+}
+
+pre {
+    background-color: var(--primary-color);
+    padding: 1rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    width: 100%;
+}
+
+code {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9em;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+#animation-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.animation-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.animation-wrapper p {
+    text-transform: capitalize;
+    font-size: 1.2em;
+    margin-top: 0.5rem;
+}
+

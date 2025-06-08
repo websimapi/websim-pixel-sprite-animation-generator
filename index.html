@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Sprite Animation Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="loader" class="hidden">
+        <div class="spinner"></div>
+        <p>Generating your sprite... The digital forge is hot!</p>
+    </div>
+
+    <header>
+        <h1>Pixel Sprite Animation Generator</h1>
+        <p>An AI-powered assistant for creating game-ready character animations.</p>
+    </header>
+
+    <main>
+        <section id="controls">
+            <h2>1. Define Your Character</h2>
+            <div class="form-group">
+                <label for="character-concept">Character Concept</label>
+                <textarea id="character-concept" rows="3" placeholder="e.g., Human Knight with a greathelm and kite shield, Orc Shaman with a staff, Cyberpunk Mercenary with robotic arms"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="pixel-style">Pixel Art Style</label>
+                <select id="pixel-style">
+                    <option value="8-bit">8-bit</option>
+                    <option value="16-bit" selected>16-bit</option>
+                    <option value="32-bit">32-bit</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <fieldset>
+                    <legend>Animations</legend>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="anim-walk" name="animation" value="walk" checked>
+                        <label for="anim-walk">Walking</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="anim-run" name="animation" value="run" disabled>
+                        <label for="anim-run">Running (soon!)</label>
+                    </div>
+                     <div class="checkbox-group">
+                        <input type="checkbox" id="anim-jump" name="animation" value="jump" disabled>
+                        <label for="anim-jump">Jumping (soon!)</label>
+                    </div>
+                     <div class="checkbox-group">
+                        <input type="checkbox" id="anim-idle" name="animation" value="idle" disabled>
+                        <label for="anim-idle">Idle (soon!)</label>
+                    </div>
+                </fieldset>
+            </div>
+            <button id="generate-btn">Generate</button>
+        </section>
+
+        <section id="results" class="hidden">
+            <div id="t-pose-section">
+                <h2>2. T-Pose & Artist Commentary</h2>
+                <div class="output-container">
+                    <canvas id="t-pose-canvas" width="256" height="256"></canvas>
+                    <div id="commentary-box">
+                        <p id="commentary-text"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="analysis-section">
+                <h2>3. Body Part Analysis</h2>
+                 <div class="output-container">
+                    <pre><code id="json-output"></code></pre>
+                 </div>
+            </div>
+
+            <div id="animation-section">
+                <h2>4. Animation Preview</h2>
+                <div class="output-container" id="animation-container">
+                    <!-- Animation canvases will be appended here -->
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "canvas-confetti": "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.module.js"
+      }
+    }
+    </script>
+    <script src="script.js" type="module"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
