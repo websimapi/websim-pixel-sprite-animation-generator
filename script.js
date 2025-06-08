@@ -134,7 +134,7 @@ async function getBodyPartAnalysis(imageDataUrl, width, height) {
         const completion = await websim.chat.completions.create({
             messages: [{
                 role: 'system',
-                content: `You are a sprite analysis tool. Analyze the provided character sprite to identify key body parts. The image is ${width}x${height} pixels. Respond with ONLY a valid JSON object, with no other text. The JSON should map body parts to an array of their pixel [x, y] coordinates. The parts are "Head", "Torso", "Left Arm", "Right Arm", "Left Leg", "Right Leg". The origin (0,0) is the top-left corner.`
+                content: `You are a sprite analysis tool. Analyze the provided character sprite to identify key body parts. The image is ${width}x${height} pixels. "Left" and "Right" refer to the character's perspective (e.g., the character's left arm is on the right side of the image for the viewer). Respond with ONLY a valid JSON object, with no other text. The JSON should map body parts to their bounding box, represented as an object with {x, y, width, height}. The parts are "Head", "Torso", "Left Arm", "Right Arm", "Left Leg", "Right Leg". The origin (0,0) is the top-left corner. If a part is not visible, omit it from the JSON.`
             }, {
                 role: 'user',
                 content: [{
@@ -204,4 +204,3 @@ function setupAnimation(spriteSheet, name, frameCount) {
     }, 120);
     animationIntervals.push(interval);
 }
-
